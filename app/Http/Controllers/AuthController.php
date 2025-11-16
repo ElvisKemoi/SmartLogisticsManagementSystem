@@ -17,23 +17,23 @@ class AuthController extends Controller
     // Register
     public function register(StoreUserRequest $request)
     {
-        $fields = $request->validated();
+            $fields = $request->validated();
 
-        $role = Role::where('name', $fields['role'])->firstOrFail();
+            $role = Role::where('name', $fields['role'])->firstOrFail();
 
-        $user = User::create([
-            'role_id' => $role->id,
-            'name' => $fields['name'],
-            'email' => $fields['email'],
-            'password' => bcrypt($fields['password']),
-        ]);
+            $user = User::create([
+                'role_id' => $role->id,
+                'name' => $fields['name'],
+                'email' => $fields['email'],
+                'password' => bcrypt($fields['password']),
+            ]);
 
-        $token = $user->createToken('slms_token')->plainTextToken;
+            $token = $user->createToken('slms_token')->plainTextToken;
 
-        return response()->json([
-            'user' => $user,
-            'token' => $token
-        ], 201);
+            return response()->json([
+                'user' => $user,
+                'token' => $token
+            ], 201);
     }
 
     // Login

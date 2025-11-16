@@ -7,7 +7,6 @@ use App\Http\Requests\StoreParcelRequest;
 use App\Http\Requests\UpdateParcelRequest;
 use App\Traits\HasRole;
 use Illuminate\Support\Str;
-use Log;
 use Illuminate\Http\Request;
 
 class ParcelController extends Controller
